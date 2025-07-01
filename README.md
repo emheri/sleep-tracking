@@ -1,24 +1,58 @@
-# README
+# 💤 Sleep Record API
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+A simple Ruby on Rails 8 API-only app to help users track their sleep patterns. Users can clock in/out of sleep, follow other users, and view a feed of their followings' sleep records.
 
-Things you may want to cover:
+---
 
-* Ruby version
+## ⚙️ Tech Stack
 
-* System dependencies
+- Ruby 3.1.4
+- Rails 8.0.2 (API only)
+- PostgreSQL
+- JWT Authentication
+- RSpec (for testing)
+- Docker & Docker Compose
 
-* Configuration
+---
 
-* Database creation
+## 🚀 Features
 
-* Database initialization
+### ✅ Authentication
+- Register new users
+- Login with email and password
+- Returns JWT `access_token` and `expires_in`
+- All protected endpoints require `Authorization: Bearer <token>`
 
-* How to run the test suite
+### 🛌 Sleep Tracking
+- Clock-in: Start sleep
+- Clock-out: End sleep
+- Auto clock-out after 12 hours if forgotten
+- Only one clock-in allowed per day
+- View all your sleep records
 
-* Services (job queues, cache servers, search engines, etc.)
+### 👥 Social
+- Follow and unfollow other users
+- View past week's sleep records from followings
+- Feed is sorted by sleep duration (longest first)
 
-* Deployment instructions
+---
 
-* ...
+## 🧱 Setup (with Docker)
+
+```bash
+# Clone the repository
+git clone https://github.com/your-username/sleep-record-api.git
+cd sleep-record-api
+
+# Build and start the services
+docker-compose build
+docker-compose up -d
+
+# Set up the database
+docker-compose exec app rails db:setup
+
+# To start the app
+docker-compose exec app bin/dev -b 0.0.0.0
+
+# Running test
+docker-compose exec app bundle exec rspec
