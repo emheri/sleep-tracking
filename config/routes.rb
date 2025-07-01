@@ -11,6 +11,10 @@ Rails.application.routes.draw do
           patch "clock_out", to: "sleep_times#clock_out"
         end
       end
+
+      post "follow/:id", to: "follows#follow_user"
+      delete "unfollow/:id", to: "follows#unfollow_user"
+      get "follow/feed", to: "follows#feed"
     end
   end
 end
